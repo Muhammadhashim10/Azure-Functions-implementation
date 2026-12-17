@@ -1,0 +1,15 @@
+{
+  "name": "azure-serverless-image-processing",
+  "version": "1.0.0",
+  "description": "Serverless image upload and compression with Azure Functions, Blob Storage, and Sharp",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start",
+    "test": "echo \"No tests yet...\""
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "@azure/storage-blob": "^12.34.0",
+    "sharp": "^0.35.6"
+  }
+}

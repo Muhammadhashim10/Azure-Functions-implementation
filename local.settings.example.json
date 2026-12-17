@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "SOURCE_STORAGE_CONNECTION": "<source-storage-connection-string>",
+    "DESTINATION_STORAGE_CONNECTION": "<destination-storage-connection-string>",
+    "COMPRESSION_FUNCTION_URL": "http://localhost:7071/api/ImageCompress",
+    "COMPRESSION_FUNCTION_KEY": "<local-image-compress-function-key>"
+  }
+}

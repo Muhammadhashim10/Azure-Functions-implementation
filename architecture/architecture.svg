@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 800" role="img" aria-labelledby="title description">
+  <title id="title">Azure serverless image processing architecture</title>
+  <desc id="description">A client uploads an image to ImageUpload. The original is saved to original-images containers in source and destination storage accounts. ImageUpload invokes ImageCompress with authenticated HTTP. ImageCompress reads the source original, compresses it with Sharp, writes a JPEG to the destination compressed-images container, and returns metrics to the client.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0078d4"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008272"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#744da9"/>
+    </marker>
+    <style>
+      .title { font: 700 30px "Segoe UI", Arial, sans-serif; fill: #17324d; }
+      .subtitle { font: 400 15px "Segoe UI", Arial, sans-serif; fill: #536b82; }
+      .section { font: 700 17px "Segoe UI", Arial, sans-serif; fill: #17324d; }
+      .label { font: 600 14px "Segoe UI", Arial, sans-serif; fill: #20384f; }
+      .small { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #536b82; }
+      .tiny { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #536b82; }
+      .white { fill: #ffffff; }
+      .flow { fill: none; stroke-width: 3; }
+      .card { fill: #ffffff; stroke: #b7c8d8; stroke-width: 1.5; }
+      .container { fill: #f3f8fc; stroke: #8db9dc; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <rect width="1560" height="800" rx="18" fill="#f5f8fb"/>
+  <text x="44" y="52" class="title">Azure Serverless Image Processing</text>
+  <text x="46" y="78" class="subtitle">HTTP-triggered upload and authenticated function-to-function compression</text>
+
+  <!-- Client -->
+  <rect x="34" y="298" width="205" height="158" rx="16" class="card"/>
+  <circle cx="136" cy="337" r="20" fill="#e5f2fb" stroke="#0078d4" stroke-width="2"/>
+  <circle cx="136" cy="331" r="6" fill="#0078d4"/>
+  <path d="M123 350 Q136 336 149 350" fill="none" stroke="#0078d4" stroke-width="3" stroke-linecap="round"/>
+  <text x="136" y="385" text-anchor="middle" class="section">Client</text>
+  <text x="136" y="408" text-anchor="middle" class="small">Uploads image bytes</text>
+  <text x="136" y="428" text-anchor="middle" class="tiny">Receives JSON metrics</text>
+
+  <!-- Function App boundary -->
+  <rect x="282" y="105" width="460" height="615" rx="20" fill="#edf5fc" stroke="#0078d4" stroke-width="2"/>
+  <rect x="282" y="105" width="460" height="58" rx="20" fill="#0078d4"/>
+  <path d="M282 143 H742 V163 H282 Z" fill="#0078d4"/>
+  <text x="310" y="142" class="section white">Azure Function App</text>
+  <text x="693" y="142" text-anchor="end" class="small white">Node.js 22</text>
+
+  <!-- ImageUpload function -->
+  <rect x="324" y="195" width="376" height="150" rx="14" class="card"/>
+  <rect x="324" y="195" width="12" height="150" rx="6" fill="#0078d4"/>
+  <rect x="352" y="221" width="42" height="42" rx="9" fill="#e5f2fb"/>
+  <path d="M364 231 H382 M364 239 H382 M364 247 H376" stroke="#0078d4" stroke-width="3" stroke-linecap="round"/>
+  <text x="410" y="238" class="section">ImageUpload</text>
+  <text x="352" y="282" class="small">HTTP POST · function-key auth</text>
+  <text x="352" y="305" class="small">Validates and stores original image</text>
+  <text x="352" y="326" class="tiny">Calls ImageCompress and returns metrics</text>
+
+  <!-- Function-to-function invocation -->
+  <path d="M512 345 V468" class="flow" stroke="#744da9" marker-end="url(#arrow-purple)"/>
+  <rect x="531" y="382" width="188" height="58" rx="9" fill="#f5effb" stroke="#c8b3df"/>
+  <text x="625" y="404" text-anchor="middle" class="label">Authenticated HTTP POST</text>
+  <text x="625" y="424" text-anchor="middle" class="tiny">JSON filename + x-functions-key</text>
+
+  <!-- ImageCompress function -->
+  <rect x="324" y="478" width="376" height="177" rx="14" class="card"/>
+  <rect x="324" y="478" width="12" height="177" rx="6" fill="#744da9"/>
+  <rect x="352" y="503" width="42" height="42" rx="9" fill="#f2eafb"/>
+  <path d="M363 513 L373 513 L373 521 L383 521 L383 535 L363 535 Z" fill="none" stroke="#744da9" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="410" y="520" class="section">ImageCompress</text>
+  <text x="352" y="564" class="small">HTTP POST · function-key auth</text>
+  <text x="352" y="587" class="small">Downloads source and processes with Sharp</text>
+  <text x="352" y="610" class="tiny">JPEG output · max width 1280 · quality 70</text>
+  <text x="352" y="635" class="tiny">Writes compressed image to destination storage</text>
+
+  <!-- Source storage account -->
+  <rect x="835" y="145" width="292" height="224" rx="16" class="card"/>
+  <rect x="835" y="145" width="292" height="52" rx="16" fill="#008272"/>
+  <path d="M835 178 H1127 V197 H835 Z" fill="#008272"/>
+  <ellipse cx="872" cy="169" rx="18" ry="7" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <path d="M854 169 V184 C854 193 890 193 890 184 V169 M854 177 C854 186 890 186 890 177" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <text x="902" y="176" class="section white">Source Storage Account</text>
+  <rect x="862" y="226" width="238" height="104" rx="10" class="container"/>
+  <path d="M882 246 H902 V266 H882 Z M886 250 H898 M886 256 H898 M886 262 H895" fill="none" stroke="#0078d4" stroke-width="2"/>
+  <text x="916" y="253" class="label">original-images</text>
+  <text x="882" y="286" class="small">Original image saved by ImageUpload</text>
+  <text x="882" y="308" class="tiny">Read by ImageCompress</text>
+
+  <!-- Destination storage account -->
+  <rect x="1180" y="401" width="340" height="319" rx="16" class="card"/>
+  <rect x="1180" y="401" width="340" height="52" rx="16" fill="#008272"/>
+  <path d="M1180 434 H1520 V453 H1180 Z" fill="#008272"/>
+  <ellipse cx="1217" cy="425" rx="18" ry="7" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <path d="M1199 425 V440 C1199 449 1235 449 1235 440 V425 M1199 433 C1199 442 1235 442 1235 433" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <text x="1247" y="432" class="section white">Destination Storage Account</text>
+  <rect x="1208" y="475" width="284" height="91" rx="10" class="container"/>
+  <text x="1230" y="503" class="label">original-images</text>
+  <text x="1230" y="526" class="small">Second copy of uploaded original</text>
+  <rect x="1208" y="584" width="284" height="106" rx="10" fill="#eef8f5" stroke="#75b9aa" stroke-width="1.4"/>
+  <text x="1230" y="613" class="label">compressed-images</text>
+  <text x="1230" y="637" class="small">Compressed JPEG written by</text>
+  <text x="1230" y="657" class="small">ImageCompress</text>
+
+  <!-- Client request and response -->
+  <path d="M239 339 C269 302 287 270 324 251" class="flow" stroke="#0078d4" marker-end="url(#arrow-blue)"/>
+  <rect x="244" y="270" width="132" height="40" rx="8" fill="#e5f2fb"/>
+  <text x="310" y="287" text-anchor="middle" class="tiny">HTTP POST</text>
+  <text x="310" y="301" text-anchor="middle" class="tiny">image bytes</text>
+  <path d="M324 285 C288 322 270 381 239 413" class="flow" stroke="#008272" marker-end="url(#arrow-teal)"/>
+  <rect x="242" y="444" width="132" height="42" rx="8" fill="#e8f5f2"/>
+  <text x="308" y="461" text-anchor="middle" class="tiny">200 + file sizes</text>
+  <text x="308" y="476" text-anchor="middle" class="tiny">+ reduction %</text>
+
+  <!-- Original upload to source -->
+  <path d="M700 240 C752 225 785 220 835 255" class="flow" stroke="#0078d4" marker-end="url(#arrow-blue)"/>
+  <rect x="730" y="184" width="112" height="30" rx="7" fill="#e5f2fb"/>
+  <text x="786" y="204" text-anchor="middle" class="tiny">Save original</text>
+
+  <!-- Original upload to destination -->
+  <path d="M700 278 C850 345 1028 405 1180 506" class="flow" stroke="#008272" marker-end="url(#arrow-teal)"/>
+  <rect x="892" y="377" width="145" height="30" rx="7" fill="#e8f5f2"/>
+  <text x="964" y="397" text-anchor="middle" class="tiny">Save original copy</text>
+
+  <!-- Source read by ImageCompress -->
+  <path d="M835 330 C783 380 767 490 700 548" class="flow" stroke="#0078d4" marker-end="url(#arrow-blue)"/>
+  <rect x="738" y="426" width="122" height="44" rx="7" fill="#e5f2fb"/>
+  <text x="799" y="444" text-anchor="middle" class="tiny">Download source</text>
+  <text x="799" y="460" text-anchor="middle" class="tiny">original</text>
+
+  <!-- Compressed output -->
+  <path d="M700 610 C856 675 1038 683 1208 638" class="flow" stroke="#744da9" marker-end="url(#arrow-purple)"/>
+  <rect x="892" y="660" width="174" height="31" rx="7" fill="#f2eafb"/>
+  <text x="979" y="681" text-anchor="middle" class="tiny">Upload compressed JPEG</text>
+
+  <text x="44" y="765" class="tiny">Function keys and storage connection values are supplied through configuration and are not shown in this diagram.</text>
+</svg>
